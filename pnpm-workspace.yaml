@@ -1,0 +1,19 @@
+packages:
+  - apps/*
+
+catalogMode: prefer
+
+catalog:
+  "@brief-jetzt/wasm-typst": 0.18.0
+  "@modelcontextprotocol/ext-apps": 2.1.0
+  "@modelcontextprotocol/node": 2.1.2
+  "@modelcontextprotocol/server": 2.4.0
+  "@types/node": ^24
+  "@vitejs/plugin-vue": 6.0.11
+  typescript: ^7.0.2
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
+  vue: 3.5.46
+  zod: 4.6.7
+overrides:
+  vite@*: "catalog:"

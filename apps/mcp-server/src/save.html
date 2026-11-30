@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>法定相続情報一覧図の保存</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        font:
+          16px/1.7 system-ui,
+          sans-serif;
+        margin: 0 auto;
+        max-width: 40rem;
+        padding: 16px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .btn {
+        display: inline-block;
+        margin: 6px 8px 6px 0;
+        padding: 12px 18px;
+        border-radius: 8px;
+        border: 1px solid #8888;
+        background: #8881;
+        color: inherit;
+        text-decoration: none;
+        font: inherit;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>法定相続情報一覧図の保存</h1>
+    <p id="status">PDF を作っています…</p>
+    <div id="actions" hidden>
+      <a id="save" class="btn" download="法定相続情報一覧図.pdf">PDF を保存</a>
+      <button id="share" class="btn" type="button" hidden>共有・ファイルに保存</button>
+    </div>
+    <p>
+      保存した PDF を印刷し、作成者欄に記名して、戸籍などの書類と一緒に法務局へ出してください。<br />
+      入力は URL の <code>#</code> の後ろにだけ入っていて、サーバには保存されません。
+    </p>
+    <script>
+      (async () => {
+        const status = document.getElementById("status");
+        const payload = location.hash.slice(1);
+        if (!payload) {
+          status.textContent = "URL の # の後ろに入力がありません。リンクが途中で切れていないか確かめてください。";
+          return;
+        }
+        let res;
+        try {
+          res = await fetch("/pdf", { method: "POST", headers: { "content-type": "text/plain" }, body: payload });
+        } catch {
+          status.textContent = "サーバにつながりませんでした。時間をおいて、もう一度開いてください。";
+          return;
+        }
+        if (!res.ok) {
+          status.textContent = "PDF を作れませんでした：" + (await res.text());
+          return;
+        }
+        const blob = new Blob([await res.arrayBuffer()], { type: "application/pdf" });
+        const file = new File([blob], "法定相続情報一覧図.pdf", { type: "application/pdf" });
+        document.getElementById("save").href = URL.createObjectURL(blob);
+        document.getElementById("actions").hidden = false;
+        status.textContent = "PDF ができました。「PDF を保存」を押してください。";
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          const share = document.getElementById("share");
+          share.hidden = false;
+          share.addEventListener("click", () => navigator.share({ files: [file] }).catch(() => {}));
+        }
+      })();
+    </script>
+  </body>
+</html>

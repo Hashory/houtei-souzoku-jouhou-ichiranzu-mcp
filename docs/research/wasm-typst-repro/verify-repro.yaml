@@ -1,0 +1,99 @@
+# Rebuild @brief-jetzt/wasm-typst 0.18.0 the way upstream's CD.yaml built the
+# published package, WITHOUT publishing, then compare it with the npm tarball.
+#
+# Upstream publish run (from the npm provenance attestation):
+#   https://github.com/brief-jetzt/wasm-typst/actions/runs/38930840466
+#   commit 428371bae6b98af58ce63c0a86754be77c95749c (tag v0.18.0)
+# Floating inputs of that run, pinned here to what they resolved to then:
+#   runs-on ubuntu-latest           -> ubuntu-24.04 (image 20261012.334.1)
+#   actions/checkout@v7             -> 3d3c42e5aac5ba805825da76410c181273ba90b1
+#   setup-rust-toolchain@v2         -> ecabd13d1c56bd1345c230e542e9144811ad706f
+#   setup-node@v7                   -> 949feb2413d6458794dcd2491c4babbbce0c15c1
+#   rust toolchain "stable"         -> 1.99.1 (58cf8f9c3 2026-10-13)
+#   node-version "latest"           -> 26.12.0 (npm 11.20.0)
+# Everything else (wasm-pack, wasm-bindgen, wasm-opt, tsdown, crates) is pinned
+# by the lockfiles in the tagged commit.
+name: verify-repro-0.18.0
+
+on:
+  push:
+    branches: [verify-repro-0.18.0]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      # --- same steps as upstream CD.yaml (minus npm publish) ---
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@ecabd13d1c56bd1345c230e542e9144811ad706f # v2.0.0
+        with:
+          toolchain: "1.99.1"
+          cache-save-if: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26.12.0"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm ci
+      - run: node --run build
+
+      # --- verification ---
+      - name: Record toolchain
+        run: |
+          echo "ImageOS=$ImageOS ImageVersion=$ImageVersion"
+          rustc -vV
+          cargo -vV
+          rustup -V 2>&1 || true
+          echo "node $(node -v) / npm $(npm -v)"
+          ./node_modules/.bin/wasm-pack --version
+          find "$HOME/.cache" -maxdepth 5 -type f \( -name wasm-bindgen -o -name wasm-opt \) 2>/dev/null | sort | while read -r b; do
+            echo "$b -> $("$b" --version)"
+          done
+          env | grep -E '^(CARGO|RUST)' | sort
+          sha256sum target/wasm32-unknown-unknown/release/wasm_typst.wasm || true
+
+      - name: Compare with npm @brief-jetzt/wasm-typst@0.18.0
+        run: |
+          set -euo pipefail
+          C="$RUNNER_TEMP/cmp"
+          mkdir -p "$C/built-tgz" "$C/npm-tgz" "$C/built" "$C/npm"
+          cp -a pkg "$C/built-pkg-raw"
+          echo "== raw pkg/ (wasm-pack + tsdown output)"
+          (cd pkg && find . -type f -print0 | sort -z | xargs -0 sha256sum)
+          echo "== npm pack of the build (same npm as the publish job)"
+          (cd pkg && npm pack --pack-destination "$C/built-tgz")
+          echo "== npm pack of the published package"
+          (cd "$C/npm-tgz" && npm pack @brief-jetzt/wasm-typst@0.18.0)
+          curl -fsSL -o "$C/registry.tgz" https://registry.npmjs.org/@brief-jetzt/wasm-typst/-/wasm-typst-0.18.0.tgz
+          BT="$C/built-tgz/brief-jetzt-wasm-typst-0.18.0.tgz"
+          NT="$C/npm-tgz/brief-jetzt-wasm-typst-0.18.0.tgz"
+          {
+            echo "== tarballs: sha1 / sha512 integrity / bytes"
+            for f in "$BT" "$NT" "$C/registry.tgz"; do
+              echo "$(sha1sum < "$f" | cut -d' ' -f1)  sha512-$(openssl dgst -sha512 -binary "$f" | base64 -w0)  $(stat -c %s "$f")  ${f#$C/}"
+            done
+            echo "registry dist.shasum   : 8de224d899f8864124689db4435b7c511df439d2"
+            echo "registry dist.integrity: sha512-NmcXehPy5KuxkrzkyiByAvMp+ZgSHnsqOugPr2uye1B0+tfcpOYIprDmQpzidd/g93psu59wRD9wrvVFXuW3Dg=="
+            if cmp -s "$BT" "$C/registry.tgz"; then echo "TARBALL: built tarball is byte-identical to the registry tarball"; else echo "TARBALL: built tarball differs from the registry tarball"; fi
+            echo
+          } | tee "$C/report.txt"
+          tar -xzf "$BT" -C "$C/built"
+          tar -xzf "$C/registry.tgz" -C "$C/npm"
+          status=0
+          python3 -I .github/verify-repro/compare.py "$C/npm/package" "$C/built/package" npm built | tee -a "$C/report.txt" || status=$?
+          { echo '```'; head -c 60000 "$C/report.txt"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: wasm-typst-0.18.0-rebuild
+          path: |
+            ${{ runner.temp }}/cmp/built-tgz/
+            ${{ runner.temp }}/cmp/built-pkg-raw/
+            ${{ runner.temp }}/cmp/report.txt
+          if-no-files-found: warn
+          retention-days: 14

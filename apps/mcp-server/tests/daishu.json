@@ -1,0 +1,111 @@
+{
+  "document": {
+    "relationshipLabelStyle": "koseki",
+    "createdDate": "2025-06-01",
+    "author": {
+      "name": "法務二郎",
+      "address": "○県○市○町○番地"
+    },
+    "includeDecedentHonseki": true
+  },
+  "decedentId": "p1",
+  "persons": [
+    {
+      "id": "p1",
+      "name": "法務太郎",
+      "birthDate": "1945-03-04",
+      "deathDate": "2025-05-06",
+      "address": "○県○市○町○番地",
+      "honseki": "○県○市○町○番地",
+      "isApplicant": false,
+      "sex": "male"
+    },
+    {
+      "id": "p2",
+      "name": "法務花子",
+      "birthDate": "1948-07-08",
+      "address": "○県○市○町○番地",
+      "relationshipLabel": "妻",
+      "isApplicant": false,
+      "sex": "female"
+    },
+    {
+      "id": "p3",
+      "name": "法務一郎",
+      "birthDate": "1970-06-07",
+      "deathDate": "2023-02-03",
+      "relationshipLabel": "長男",
+      "isApplicant": false,
+      "sex": "male"
+    },
+    {
+      "id": "p5",
+      "name": "法務健太",
+      "birthDate": "1998-04-02",
+      "address": "○県○市○町○番地",
+      "relationshipLabel": "孫",
+      "isApplicant": false,
+      "sex": "male"
+    },
+    {
+      "id": "p6",
+      "name": "法務美咲",
+      "birthDate": "2001-11-09",
+      "address": "○県○市○町○番地",
+      "relationshipLabel": "孫",
+      "isApplicant": false,
+      "sex": "female"
+    },
+    {
+      "id": "p7",
+      "name": "法務桜子",
+      "birthDate": "1975-01-20",
+      "address": "○県○市○町○番地",
+      "relationshipLabel": "長女",
+      "isApplicant": false,
+      "sex": "female"
+    },
+    {
+      "id": "p4",
+      "name": "法務二郎",
+      "birthDate": "1972-09-05",
+      "address": "○県○市○町○番地",
+      "relationshipLabel": "二男",
+      "isApplicant": true,
+      "sex": "male"
+    }
+  ],
+  "unions": [
+    {
+      "id": "u1",
+      "partners": ["p1", "p2"]
+    }
+  ],
+  "parentage": [
+    {
+      "childId": "p3",
+      "parents": ["p1", "p2"],
+      "kind": "biological"
+    },
+    {
+      "childId": "p7",
+      "parents": ["p1", "p2"],
+      "kind": "biological"
+    },
+    {
+      "childId": "p4",
+      "parents": ["p1", "p2"],
+      "kind": "biological"
+    },
+    {
+      "childId": "p5",
+      "parents": ["p3"],
+      "kind": "biological"
+    },
+    {
+      "childId": "p6",
+      "parents": ["p3"],
+      "kind": "biological"
+    }
+  ]
+}

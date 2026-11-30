@@ -1,0 +1,37 @@
+== tarballs: sha1 / sha512 integrity / bytes
+8de224d899f8864124689db4435b7c511df439d2  sha512-NmcXehPy5KuxkrzkyiByAvMp+ZgSHnsqOugPr2uye1B0+tfcpOYIprDmQpzidd/g93psu59wRD9wrvVFXuW3Dg==  9656419  built-tgz/brief-jetzt-wasm-typst-0.18.0.tgz
+8de224d899f8864124689db4435b7c511df439d2  sha512-NmcXehPy5KuxkrzkyiByAvMp+ZgSHnsqOugPr2uye1B0+tfcpOYIprDmQpzidd/g93psu59wRD9wrvVFXuW3Dg==  9656419  npm-tgz/brief-jetzt-wasm-typst-0.18.0.tgz
+8de224d899f8864124689db4435b7c511df439d2  sha512-NmcXehPy5KuxkrzkyiByAvMp+ZgSHnsqOugPr2uye1B0+tfcpOYIprDmQpzidd/g93psu59wRD9wrvVFXuW3Dg==  9656419  registry.tgz
+registry dist.shasum   : 8de224d899f8864124689db4435b7c511df439d2
+registry dist.integrity: sha512-NmcXehPy5KuxkrzkyiByAvMp+ZgSHnsqOugPr2uye1B0+tfcpOYIprDmQpzidd/g93psu59wRD9wrvVFXuW3Dg==
+TARBALL: built tarball is byte-identical to the registry tarball
+
+file                   npm              built            verdict
+README.md              501cc05876c25100 501cc05876c25100 IDENTICAL
+package.json           02665b07ed13a264 02665b07ed13a264 IDENTICAL
+typst.d.mts            c733efc7b1ae12c8 c733efc7b1ae12c8 IDENTICAL
+typst.mjs              074c4ac5ec2ed626 074c4ac5ec2ed626 IDENTICAL
+wasm_typst.d.ts        2b8db7078bf0792e 2b8db7078bf0792e IDENTICAL
+wasm_typst.js          b12e7668c098a150 b12e7668c098a150 IDENTICAL
+wasm_typst_bg.js       52a706a0791ed27c 52a706a0791ed27c IDENTICAL
+wasm_typst_bg.wasm     ec4da68d572aa866 ec4da68d572aa866 IDENTICAL
+
+full sha256:
+  501cc05876c251004615b9536ca9f983a0d29941d08d987e4b1e028a13d19f57  npm:README.md  (3421 bytes)
+  501cc05876c251004615b9536ca9f983a0d29941d08d987e4b1e028a13d19f57  built:README.md  (3421 bytes)
+  02665b07ed13a264265bb6ea27932eccfda69d6c85dea8bc076746dcc6124471  npm:package.json  (579 bytes)
+  02665b07ed13a264265bb6ea27932eccfda69d6c85dea8bc076746dcc6124471  built:package.json  (579 bytes)
+  c733efc7b1ae12c88513c3f29a5a99b144539288275206187b14871cc65c393f  npm:typst.d.mts  (7638 bytes)
+  c733efc7b1ae12c88513c3f29a5a99b144539288275206187b14871cc65c393f  built:typst.d.mts  (7638 bytes)
+  074c4ac5ec2ed626d2f131b5e54c0307045acd85b89acff5027a65f5d043cbd5  npm:typst.mjs  (4492 bytes)
+  074c4ac5ec2ed626d2f131b5e54c0307045acd85b89acff5027a65f5d043cbd5  built:typst.mjs  (4492 bytes)
+  2b8db7078bf0792ee1c19f4b42ec76c3e5239993b0ecd563cb77feed55539169  npm:wasm_typst.d.ts  (10190 bytes)
+  2b8db7078bf0792ee1c19f4b42ec76c3e5239993b0ecd563cb77feed55539169  built:wasm_typst.d.ts  (10190 bytes)
+  b12e7668c098a1507f43a9a4fd939900a82d85878be4f26c3ece729cdfcb19de  npm:wasm_typst.js  (439 bytes)
+  b12e7668c098a1507f43a9a4fd939900a82d85878be4f26c3ece729cdfcb19de  built:wasm_typst.js  (439 bytes)
+  52a706a0791ed27ca3568ca6bd4a2340407ccc420b014892c22c22cc0ab73ae3  npm:wasm_typst_bg.js  (51158 bytes)
+  52a706a0791ed27ca3568ca6bd4a2340407ccc420b014892c22c22cc0ab73ae3  built:wasm_typst_bg.js  (51158 bytes)
+  ec4da68d572aa8665cf80a7abfba5e1fbeba0566eeb5a41c999dff0907f53779  npm:wasm_typst_bg.wasm  (25188037 bytes)
+  ec4da68d572aa8665cf80a7abfba5e1fbeba0566eeb5a41c999dff0907f53779  built:wasm_typst_bg.wasm  (25188037 bytes)
+
+OVERALL: ALL FILES IDENTICAL
